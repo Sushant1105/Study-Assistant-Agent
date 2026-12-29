@@ -30,7 +30,6 @@ builder.add_node("tools",ToolNode([add,multiply]))
 builder.add_edge(START,"agent")
 builder.add_conditional_edges("agent",tools_condition)
 builder.add_edge("tools",'agent')
-builder.add_edge("tools","agent")
 graph=builder.compile()
 
 
