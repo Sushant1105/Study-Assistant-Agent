@@ -8,3 +8,5 @@ chroma_db/
 .cache/
 .DS_Store
 Thumbs.db
+
+memory.db*

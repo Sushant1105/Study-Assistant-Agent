@@ -56,7 +56,7 @@ graph=builder.compile()
 
 
 result = graph.invoke(
-    {"messages": [("user", "Who is winner of IPL 2026")]},
+    {"messages": [("user", "who did they beat in final,just answer in one line")]},
     {"recursion_limit": 10},
 )
 for m in result["messages"]:
