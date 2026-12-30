@@ -77,26 +77,26 @@ graph=builder.compile(checkpointer=SqliteSaver(conn))
 def new_config():
     return {"configurable": {"thread_id": str(uuid4())}, "recursion_limit": 10}
 
-config = new_config()
+if __name__ == "__main__":
+    config = new_config()
 
-while True:
-    question = input("\nYou: ")
-    if question.lower() == "exit":
-        break
-    try:
-        result = graph.invoke({"messages": [("user", question)]}, config)
-        messages = result["messages"]
-        last_question = max(i for i, m in enumerate(messages) if m.type == "human")
+    while True:
+        question = input("\nYou: ")
+        if question.lower() == "exit":
+            break
+        try:
+            result = graph.invoke({"messages": [("user", question)]}, config)
 
-        for m in messages[last_question:]:
-           for call in getattr(m, "tool_calls", []):
-                print("Used:", call["name"], call["args"])
-       
-        
-        print("Agent:", result["messages"][-1].content)
-    except GraphRecursionError:
-        print("Agent: Too many steps. Starting a new chat.")
-        config = new_config()
-    except Exception as e:
-        print(f"Error: {e}")
-        config = new_config()
+            messages = result["messages"]
+            last_question = max(i for i, m in enumerate(messages) if m.type == "human")
+            for m in messages[last_question:]:
+                for call in getattr(m, "tool_calls", []):
+                    print("Used:", call["name"], call["args"])
+
+            print("Agent:", messages[-1].content)
+        except GraphRecursionError:
+            print("Agent: Too many steps. Starting a new chat.")
+            config = new_config()
+        except Exception as e:
+            print(f"Error: {e}")
+            config = new_config()

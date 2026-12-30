@@ -64,8 +64,18 @@ python agent.py
 - Web search can fail or return incomplete results
 - Answers can be wrong, so check important facts
 
+## Evaluation
+
+13 test questions, checking tool choice and an expected keyword.
+
+- Correct tool: 12/13
+- Correct answer: 12/13
+
+The model sometimes does simple addition itself instead of using the tool.
+One keyword check was too strict and was corrected.
+
+
 ## Next steps
 
-- Test set to measure tool choice and answer accuracy
 - Page numbers for answers from notes
 - Streamlit web interface
