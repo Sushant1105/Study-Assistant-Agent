@@ -6,9 +6,11 @@ An AI agent that answers questions using a calculator, web search and my study n
 
 - **Tool use:** the model chooses between calculator tools, web search (DuckDuckGo) and notes search
 - **Agent loop:** built with LangGraph; it keeps using tools until it can answer
-- **Notes search (RAG):** finds the most relevant parts of `notes.pdf` using embeddings
+- **Notes search (RAG):** finds the most relevant parts of PDF's using embeddings
 - **Memory:** remembers follow-up questions; chats are saved in SQLite (each run starts a new chat)
 - **Error handling:** tool errors go back to the model, and a step limit stops endless loops
+- **Web chat:** Streamlit page with PDF upload
+- **Page numbers:** answers from a PDF can cite the page
 
 ## How it works
 
@@ -22,7 +24,7 @@ flowchart LR
 
 ## Tech stack
 
-Python, LangGraph, LangChain, Groq (`openai/gpt-oss-20b`), sentence-transformers (`all-MiniLM-L6-v2`), SQLite
+Python, LangGraph, LangChain, Groq (`openai/gpt-oss-20b`), sentence-transformers (`all-MiniLM-L6-v2`), SQLite, Streamlit
 
 ## Run it
 
@@ -40,7 +42,13 @@ Create a `.env` file with your [Groq](https://console.groq.com) key:
 GROQ_API_KEY=your_key_here
 ```
 
-Start the agent, and type `exit` to quit:
+Start the web app:
+
+```powershell
+streamlit run app.py
+```
+
+Or use the terminal version, and type `exit` to quit:
 
 ```powershell
 python agent.py
@@ -60,7 +68,8 @@ python agent.py
 
 ## Limitations
 
-- Reads only one PDF, `notes.pdf`
+- Searches one PDF at a time, and cannot read scanned PDFs
+- The loaded PDF is shared by all users of a running app
 - Web search can fail or return incomplete results
 - Answers can be wrong, so check important facts
 
@@ -74,8 +83,8 @@ python agent.py
 The model sometimes does simple addition itself instead of using the tool.
 One keyword check was too strict and was corrected.
 
-
 ## Next steps
 
-- Page numbers for answers from notes
-- Streamlit web interface
+- Separate PDF storage for each user
+- Larger test set, including page number checks
+- Demo video
