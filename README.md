@@ -7,7 +7,8 @@ An AI agent that answers questions using a calculator, web search and my study n
 - **Tool use:** the model chooses between calculator tools, web search (DuckDuckGo) and notes search
 - **Agent loop:** built with LangGraph; it keeps using tools until it can answer
 - **Notes search (RAG):** finds the most relevant parts of PDF's using embeddings
-- **Memory:** remembers follow-up questions; chats are saved in SQLite (each run starts a new chat)
+- **Memory:** remembers follow-up questions within a chat
+- **Chat history:** start new chats and resume previous ones in the web app, saved in SQLite
 - **Error handling:** tool errors go back to the model, and a step limit stops endless loops
 - **Web chat:** Streamlit page with PDF upload
 - **Page numbers:** answers from a PDF can cite the page
@@ -69,6 +70,8 @@ python agent.py
 ## Limitations
 
 - Searches one PDF at a time, and cannot read scanned PDFs
+- The uploaded PDF is not saved with a chat, so it must be uploaded again after a restart
+- There are no user accounts, so anyone using the running app can see all chats
 - The loaded PDF is shared by all users of a running app
 - Web search can fail or return incomplete results
 - Answers can be wrong, so check important facts
